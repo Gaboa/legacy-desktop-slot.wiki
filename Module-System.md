@@ -2,7 +2,7 @@
 
 * Events
 * Model
-* Init
+* Init (+ bot + parsing)
 * Utilities
 
 ## Main Screen
