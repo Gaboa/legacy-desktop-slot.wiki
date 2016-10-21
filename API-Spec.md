@@ -20,7 +20,8 @@ scoreCoins: Number
 * Session: {
 ...
 }
-* firstScreen: [ ['j', 'q', 'iA'. 'wild', 'sccater'], [ ], [ ], [ ], [ ] ] // 5 x 5
+* symbols [{symbol:j, name: Jack}, {symbol:q, name: Queen}.......]
+* firstScreen: [ ['j', 'q', 'iA'. 'wild', 'scatter'], [ ], [ ], [ ], [ ] ] // 5 x 5
 
 
 ## Roll
