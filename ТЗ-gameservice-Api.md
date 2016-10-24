@@ -50,7 +50,7 @@ winLines: [ {count: 3, symbol: 'j', name: 'Jack', line: 4, win: 25}, ... ] – �
 fsBonus: { level: 2, multi: 3, countFS: 14, totalFSWinCoins: 150, totalFSWinCents: 25 }
 choiseBonus: { level: 3, multi: 2, totalChoiseWinCoins: 150, totalChoiseWinCents: 25, } – это сюда пихаем данные по бонусам
  
-### Пример сделанного JSON от Саши:
+### Пример вариантов сделанного JSON от Саши:
 
 _Initialise
 {
