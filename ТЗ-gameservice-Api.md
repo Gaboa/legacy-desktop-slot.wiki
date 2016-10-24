@@ -1,18 +1,23 @@
-Смена логики API  Gameservice
+# Смена логики API  Gameservice
+
 Просьба с новым API создать отдельную службу devslotv2
-Основное:
-- Мы убираем в ответе полностью SlotWheels и теперь присылаем просто 2х мерный массив экрана с символами.
-- в тех местах где у нас были строки (например WinLines) – заменяем в джейсоне объектами или массивами.
-Поля, которые должны выдавать Get запросы:
-_Initialise
-Lines : Array [ 0: [ {x: 0, y: 1}, {x: 1, y: 2}, ...], 1: [ {x: 1, y: 2}, ....],  1: [ {x: 0, y: 1}, {x: 1, y: 2}, ...], 1: [ {x: 1, y: 2}, ....],.... ] – координаты выигрышных линий (обращаю внимание - в виде массива и объектов внутри а не строк)
-Modes: ['root', 'fsBonus', 'choiseBonus', 'fsBonusGold', ...] – все названия модов игры (!!! двери теперь называются choiseBonus)
-SessionID: Number
-Balance: { betLevel: [ ], coinValue: [ ], currency: 'USD', scoreCents: Number, scoreCoins: Number } – сюда пишем все, что касается баланса и изменений баланса
-Settings: null (в разработке), - сохраненные настройки игрока (пока просто присылай null)
-SavedSession: { ... } – данные по прерванной сессии (если ее нет то null)
-symbols [{symbol:j, name: Jack}, {symbol:q, name: Queen}.......] – словарь всех символов
-firstScreen: [ ['j', 'q', 'iA'. 'wild', 'scatter'], [ j', 'q', 'iA'. 'wild', 'scatter'], [j', 'q', 'iA'. 'wild', 'scatter' ],[ j', 'q', 'iA'. 'wild', 'scatter'], [j', 'q', 'iA'. 'wild', 'scatter' ] ] // 5 x 5 – присылаем первый экран в сиде двухмерного массива 5х5 
+
+## Основное:
+
+* Мы убираем в ответе полностью SlotWheels и теперь присылаем просто 2х мерный массив экрана с символами.
+* в тех местах где у нас были строки (например WinLines) – заменяем в джейсоне объектами или массивами.
+
+## Поля, которые должны выдавать Get запросы:
+**_Initialise**
+
+* Lines : Array [ 0: [ {x: 0, y: 1}, {x: 1, y: 2}, ...], 1: [ {x: 1, y: 2}, ....],  1: [ {x: 0, y: 1}, {x: 1, y: 2}, ...], 1: [ {x: 1, y: 2}, ....],.... ] – координаты выигрышных линий (обращаю внимание - в виде массива и объектов внутри а не строк)
+* Modes: ['root', 'fsBonus', 'choiseBonus', 'fsBonusGold', ...] – все названия модов игры (!!! двери теперь называются choiseBonus)
+* SessionID: Number
+* Balance: { betLevel: [ ], coinValue: [ ], currency: 'USD', scoreCents: Number, scoreCoins: Number } – сюда пишем все, что касается баланса и изменений баланса
+* Settings: null (в разработке), - сохраненные настройки игрока (пока просто присылай null)
+* SavedSession: { ... } – данные по прерванной сессии (если ее нет то null)
+* symbols [{symbol:j, name: Jack}, {symbol:q, name: Queen}.......] – словарь всех символов
+* firstScreen: [ ['j', 'q', 'iA'. 'wild', 'scatter'], [ j', 'q', 'iA'. 'wild', 'scatter'], [j', 'q', 'iA'. 'wild', 'scatter' ],[ j', 'q', 'iA'. 'wild', 'scatter'], [j', 'q', 'iA'. 'wild', 'scatter' ] ] // 5 x 5 – присылаем первый экран в сиде двухмерного массива 5х5 
 j
 q
 iK
@@ -40,15 +45,16 @@ iJ
 iQ
  Это типа основной экран и дополнительно по одной строке сверху и снизу
 
-_Roll
-Mode: 'root',
-nextRoll: 'fsBonus', - Это типа какой следующий mode у нас будет
-balance: { betLevel: 2, coinValue: 5, currency: 'USD', scoreCents: Number, scoreCoins: Number, totalWinCents: 150, totalWinCoins: 25 }
-screen: [ ['j', 'q', 'iA'. 'wild', 'sccater'], [ ], [ ], [ ], [ ] ] // 5 x 5 – двухмерный массив, с экраном и доп строками сверху и снизу.
+## _Roll
+
+* Mode: 'root',
+* nextRoll: 'fsBonus', - Это типа какой следующий mode у нас будет
+* balance: { betLevel: 2, coinValue: 5, currency: 'USD', scoreCents: Number, scoreCoins: Number, totalWinCents: 150, totalWinCoins: 25 }
+* screen: [ ['j', 'q', 'iA'. 'wild', 'sccater'], [ ], [ ], [ ], [ ] ] // 5 x 5 – двухмерный массив, с экраном и доп строками сверху и снизу.
 (!!! Если у тебя например нет данных прислать последнюю доп строку типа конец барабана – берем данные из начала барабана, т.е. закольцовываем)
-winLines: [ {count: 3, symbol: 'j', name: 'Jack', line: 4, win: 25}, ... ] – это теперь не стринги а массив с объектами
-fsBonus: { level: 2, multi: 3, countFS: 14, totalFSWinCoins: 150, totalFSWinCents: 25 }
-choiseBonus: { level: 3, multi: 2, totalChoiseWinCoins: 150, totalChoiseWinCents: 25, } – это сюда пихаем данные по бонусам
+* winLines: [ {count: 3, symbol: 'j', name: 'Jack', line: 4, win: 25}, ... ] – это теперь не стринги а массив с объектами
+* fsBonus: { level: 2, multi: 3, countFS: 14, totalFSWinCoins: 150, totalFSWinCents: 25 }
+* choiseBonus: { level: 3, multi: 2, totalChoiseWinCoins: 150, totalChoiseWinCents: 25, } – это сюда пихаем данные по бонусам
  
 ### Пример вариантов сделанного JSON от Саши:
 
